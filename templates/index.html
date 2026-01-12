@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Placement Prediction Dashboard</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: linear-gradient(135deg, #1d2671, #c33764);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .card {
+            background: #fff;
+            width: 400px;
+            padding: 35px;
+            border-radius: 14px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+            text-align: center;
+            animation: fadeIn 0.6s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h1 {
+            color: #1d2671;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 25px;
+        }
+
+        .input-group {
+            text-align: left;
+            margin-bottom: 18px;
+        }
+
+        .input-group label {
+            font-size: 13px;
+            margin-bottom: 6px;
+            display: block;
+            color: #444;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 11px;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+            font-size: 14px;
+            transition: border 0.3s;
+        }
+
+        .input-group input:focus {
+            outline: none;
+            border-color: #1d2671;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(135deg, #1d2671, #c33764);
+            color: #fff;
+            border: none;
+            border-radius: 6px;
+            font-size: 15px;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+        }
+
+        .result {
+            margin-top: 22px;
+            padding: 14px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            animation: pop 0.4s ease;
+        }
+
+        @keyframes pop {
+            from { transform: scale(0.95); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        .placed {
+            background: #e6f4ea;
+            color: #1e7e34;
+        }
+
+        .not-placed {
+            background: #fdecea;
+            color: #b02a37;
+        }
+
+        footer {
+            margin-top: 18px;
+            font-size: 12px;
+            color: #888;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="card">
+    <h1>🎓 Placement Predictor</h1>
+    <div class="subtitle">AI-powered placement prediction</div>
+
+    <form method="POST">
+        <div class="input-group">
+            <label>CGPA</label>
+            <input type="number" step="0.01" name="cgpa" placeholder="e.g. 8.2" required>
+        </div>
+
+        <div class="input-group">
+            <label>IQ</label>
+            <input type="number" step="0.01" name="iq" placeholder="e.g. 120" required>
+        </div>
+
+        <button type="submit">Predict Placement</button>
+    </form>
+
+    {% if result %}
+        <div class="result {{ 'placed' if 'Placed' in result else 'not-placed' }}">
+            {{ result }}
+        </div>
+    {% endif %}
+
+    <footer>
+        Built with Flask & ML
+         ..Code By Rahul..
+    </footer>
+</div>
+
+</body>
+</html>
