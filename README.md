@@ -29,3 +29,5 @@ The trained ML model processes the data
 The system predicts Placed or Not Placed
 Result is displayed instantly on the dashboard
 
+This is the link of the website which is deploy on Render : https://ai-powered-student-placement-predictor.onrender.com
+
